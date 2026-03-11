@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chocolate House</title>
+    <style>
+        .navbar{
+            display: block;
+            background-color: #5c3a21;
+            padding: 5px  10px;
+            margin: 0px;
+    
+}
+.navbar ul{
+    list-style: none;
+    display: flex;
+    justify-content: center;
+  margin-top: 0px;
+    padding: 0;
+}
+.navbar ul li{
+    margin: 0 20px;
+}
+.navbar ul li a{
+    text-decoration: none;
+    color: #f5f5dc;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 8px 15px;
+    transition: 0.3s;
+    margin-top: 0%;
+}
+.navbar ul li a:hover{
+    background-color:#d59262;
+    color: #5c3a21;
+    border-radius: 5px;
+}
+.logo{
+    font-size: 14px;
+    display: block;
+    width: 60px;
+    height: 60px;
+    margin-top: 0%;
+    margin-left: 15px;
+}
+.dropdown {
+    position: relative;
+}
+ .dropdown-content {
+    display: none;            
+    position: absolute;
+    top: 120%;               
+    left: 0;
+    background-color: #5c3a21;
+    min-width: 150px;
+    border-radius: 5px;
+    flex-direction: column;
+    opacity: 0;
+}
+.dropdown:hover .dropdown-content{
+    display: block;
+    padding: 5px;
+    color: #f5f5dc;
+    text-decoration: none;
+    opacity: 1;
+
+}
+
+.dropdown:hover .dropdown-content li{
+    margin: 10px;
+}
+.dropdown:hover .dropdown-content li:hover{
+    margin: 10px;
+}
+ .menu-icon{  
+    color:#f5f5dc;
+    cursor:pointer;
+    margin-left:0px;
+    font-size: 28px;
+  
+}
+.hero{
+    background-color: #d59262;
+    height: 700px;
+    text-align: center;
+    padding-top: 150px;
+    color: #5c3a21;
+    font-family: Arial, sans-serif;
+}
+.menu{
+    background-color: #d59262;
+    height: 20px;
+    text-align: center;
+     margin-top: 130px;
+    color: #5c3a21;
+    font-weight: bold;
+    font-size: large;
+    font-family: Arial, sans-serif;
+}
+ .menu-icon{
+    font-size: 28px;    
+    color: #f5f5dc;     
+    cursor: pointer;     
+    background-color: #5c3a21;
+    padding-left: 90%;
+    display: none; 
+    z-index: 900;
+    position: relative;
+}
+.menu_dropdown{
+  display: none;
+  flex-direction: column;
+  list-style: none;
+  background-color: #5c3a21;
+  position: absolute;
+  top: 30px;
+  right: 0;
+  width: 150px;
+  border-radius: 5px;
+  padding: 0;
+  margin: 0;
+  z-index: 1000;
+  border-radius: 5px;
+}
+.menu_dropdown li a {
+    color: #f5f5dc;
+  text-decoration: none;
+  padding: 10px 15px;
+  display: block;
+}
+ .menu_dropdown li a:hover {
+  background-color: #f5f5dc;
+  color: #5c3a21;
+  border-radius: 10px;
+ }
+.card-container{
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 0%;
+    align-items: flex-start;
+    margin-top: 100px;  
+}
+.card{
+    position: relative;           
+    width: 500px;
+    height: 300px;
+    overflow: hidden;
+    border-radius: 10px;
+    margin: 0%;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+    cursor: pointer;  
+}
+
+.card img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.3s;
+}
+.card .name{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff8e7; 
+    font-weight: bold;
+    text-align: center;
+    opacity: 0;
+    transition: 0.3s;
+    pointer-events: none;
+}
+.card:hover img{
+    filter: blur(3px);  
+}
+.card:hover .name{
+    opacity: 1;           
+}
+.testimonials{
+    background-color: #f5f5dc; 
+    padding: 50px 20px;
+    text-align: center;
+    color: #5c3a21;
+}
+.testimonials h2{
+    margin-bottom: 30px;
+}
+.testimonial-container{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.testimonial{
+    background-color: #fff8e7;  
+    padding: 20px;
+    border-radius: 10px;
+    width: 220px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+    text-align: center;
+}
+.customer-img{
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;   
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+.testimonial p{
+    font-style: italic;
+    margin: 10px 0;
+}
+.stars{
+    color: #f5a623;   
+    margin-bottom: 10px;
+}
+.testimonial h4{
+    margin: 0;
+    font-weight: bold;
+}
+.cart-icon{
+    margin-left: 1150px;   
+    color: #f5f5dc;     
+    font-size: 20px;
+    cursor: pointer;
+    margin-right: 50px;
+    margin-top: 0px;
+    align-items: center;
+}
+.cart-icon:hover{
+    color:#5c3a21; 
+    background-color: #d59262;      
+}
+.footer{
+    background-color: #5c3a21; 
+    color: #f5f5dc;             
+    padding: 40px 20px 20px;
+    font-family: Arial, sans-serif;
+}
+.footer a{
+    color: #f5f5dc;
+    text-decoration: none;
+}
+.footer a:hover{
+    text-decoration: underline;
+}
+.footer-content{
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+.footer-section{
+    flex: 1;
+    min-width: 200px;
+}
+.footer-section h3, .footer-section h4{
+    margin-bottom: 15px;
+}
+.footer-section ul{
+    list-style: none;
+    padding: 0;
+}
+.footer-section ul li{
+    margin-bottom: 8px;
+}
+.footer-bottom{
+    text-align: center;
+    border-top: 1px solid #f5f5dc;
+    padding-top: 10px;
+    font-size: 14px;
+}
+.card-container{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+.card{
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+    position: relative;
+    overflow: hidden;
+    flex: 0 0 25%;  
+    max-width: 25%;
+    height: 150px;
+}
+@media (min-width: 658px){
+  .menu-icon, .menu_dropdown{
+    display: none;
+  }
+}
+@media (max-width: 657px){
+    .card{
+        flex: 0 0 90%;
+        max-width: 90%;
+        margin: auto;
+    }
+    .nav-links{
+        display: none;
+    }
+
+ .menu-icon{
+    display: block;
+ }
+ .menu_dropdown :hover{
+    cursor: pointer;
+    display: block;
+ }
+ .menu_dropdown li a :hover{
+    cursor: pointer;
+    display: block;
+ }
+}
+@media (min-width: 658px) and (max-width: 768px){
+    .card{
+        flex: 0 0 32%;
+        max-width: 32%;
+    }
+     .menu-icon{
+        display: none;
+     }
+.menu_dropdown{
+    display: none;
+}
+ }
+@media (min-width: 769px){
+    .card{
+        flex: 0 0 23%;
+        max-width: 23%;
+    }
+     .menu-icon{
+        display: none;
+}
+.menu_dropdown{
+    display: none;
+}
+}
+     </style>
+</head>
+
+<body>
+    <section>
+        <header>
+            <nav class="navbar">
+            <img src="logo/images-removebg-preview.png" alt="" class="logo">
+          <div class="nav-links">
+              <ul>
+                <li><a href="">Home</a></li>
+                <li class="dropdown">
+                   <a href="#">Menu </a> 
+
+                   <ul class="dropdown-content">
+                      <li><a href="#">Cakes</a></li>
+                      <li><a href="#">Cookies</a></li>
+                      <li><a href="#">Brownies</a></li>
+                      <li><a href="#">Ice cream</a></li>
+                  </ul>
+                 </li>
+
+                 <li><a href="">Contact</a></li>
+                   <li><a href="">About</a></li>
+                </ul>
+           </div>
+           </nav>
+           <div class="cart-icon">
+           </div>
+           <div class="menu-icon" id="menu-icon">&#9776;
+            <ul class="menu_dropdown" id="menu_dropdown">
+                <li><a href="#">Home </a></li>
+                <li><a href="#">Menu</a></li>
+                <li><a href="#">Contact </a></li>
+                <li><a href="#">About </a></li>
+            </ul>
+           </div>
+        </header>
+            </ul>
+        </div>
+              </nav>
+        <section class="hero">
+              <h1>Welcome to Chocolate House</h1>
+               <p>Pure Taste, Perfect Moments.</p>
+        <p class="menu">Menu</p>
+<div class="card-container">
+    <div class="card">
+        <img src="cards/best-chocolate-layer-cake-square-35-735x735.jpg" alt="Chocolate Cake">
+        <div class="name">Chocolate Cake</div>
+    </div>
+
+    <div class="card">
+        <img src="cards/chocolate-brownie.webp" alt="Brownie">
+        <div class="name">Brownie</div>
+    </div>
+
+    <div class="card">
+        <img src="cards/images.jpeg" alt="ice cream">
+        <div class="name">ice cream</div>
+    </div>
+
+    <div class="card">
+        <img src="cards/chocolate-chip-cookie-recipe.jpg" alt="Cookies">
+        <div class="name">Cookies</div>
+    </div>
+          </section>
+          </div>
+          <section class="testimonials">
+    <h2>What Our Customers Say</h2>
+    <div class="testimonial-container">
+
+        <div class="testimonial">
+            <img src="testimonial/cute-girl-images-for-dp-1.webp" alt="Aberash." class="customer-img">
+            <p>"The chocolate cake was amazing! Best I've ever had."</p>
+            <div class="stars">★★★★★</div>
+            <h4>– Aberash.</h4>
+        </div>
+        <div class="testimonial">
+
+            <img src="testimonial/smiling-black-man-4725389.webp" alt="Ermi." class="customer-img">
+            <p>"Lovely ambience and delicious brownies."</p>
+            <div class="stars">★★★★☆</div>
+            <h4>– Ermi.</h4>
+        </div>
+
+        <div class="testimonial">
+            <img src="testimonial/57b567bc81e66408fb78988992eaaa07.jpg" alt="Tsega" class="customer-img">
+            <p>"Cupcakes were soft and creamy, perfect for my party."</p>
+            <div class="stars">★★★★★</div>
+            <h4>– Tsega.</h4>
+        </div>
+    </div>
+</section>
+        
+    <footer class="footer">
+    <div class="footer-content">
+        <div class="footer-section about">
+            <h3>Chocolate House</h3>
+            <p>Pure Taste, Perfect Moments. Visit us for cakes, cookies, and more!</p>
+        </div>
+
+        <div class="footer-section links">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Menu</a></li>
+                <li><a href="#">Contact</a></li>
+                <li><a href="#">About</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section contact">
+            <h4>Contact Us</h4>
+            <p>Email: info@chocolatehouse.com</p>
+            <p>Phone: +251 900 000 000</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; 2026 Chocolate House. All rights reserved.
+    </div>
+</footer>
+<script>
+const menuicon = document.getElementById('menu-icon');
+const menudropdown = document.getElementById('menu_dropdown');
+
+menuicon.addEventListener('click', () => {
+  menudropdown.style.display = menudropdown.style.display === 'block' ? 'none' : 'block';
+});
+document.addEventListener('click', function(e){
+  if (!menuicon.contains(e.target) && !menudropdown.contains(e.target)){
+    menudropdown.style.display = 'none';
+  }
+});
+</script>
+</body>
+</html>
